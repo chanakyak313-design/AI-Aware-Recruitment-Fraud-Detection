@@ -1,5 +1,6 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { OsintAndThreatPanel, OutreachAnalyzer, ThreatLedgerView } from './IntelligencePanels';
 import './styles.css';
 import './autopsy.css';
 import './autopsy-interactions.css';
@@ -152,6 +153,7 @@ function Sidebar({ tab, setTab, mode, apiAvailable }) {
         {[
           ['overview', 'Overview', '◈'],
           ['analyzer', 'Analyzer', '⌕'],
+          ['threats', 'Threat Ledger', '⚑'],
           ['research', 'Research', '▣'],
           ['methodology', 'Methodology', '⚙'],
           ['extension', 'Extension', '⇱'],
@@ -195,13 +197,15 @@ function Topbar({ mode, tab, onAnalyze }) {
   const section =
     tab === 'overview'
       ? 'OVERVIEW'
-      : tab === 'research'
-        ? 'RESEARCH'
-        : tab === 'methodology'
-          ? 'METHODOLOGY'
-          : tab === 'extension'
-            ? 'EXTENSION'
-            : 'ANALYZER';
+      : tab === 'threats'
+        ? 'THREAT LEDGER'
+        : tab === 'research'
+          ? 'RESEARCH'
+          : tab === 'methodology'
+            ? 'METHODOLOGY'
+            : tab === 'extension'
+              ? 'EXTENSION'
+              : 'ANALYZER';
 
   return (
     <header className="topbar">
@@ -2494,6 +2498,15 @@ function Analyzer({
           <button
             type="button"
             role="tab"
+            aria-selected={analyzerMode === 'outreach'}
+            className={`mode-toggle-btn ${analyzerMode === 'outreach' ? 'active' : ''}`}
+            onClick={() => setAnalyzerMode('outreach')}
+          >
+            Outreach / DM
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={analyzerMode === 'history'}
             className={`mode-toggle-btn ${analyzerMode === 'history' ? 'active' : ''}`}
             onClick={() => setAnalyzerMode('history')}
@@ -2502,6 +2515,10 @@ function Analyzer({
           </button>
         </div>
       </div>
+
+      {analyzerMode === 'outreach' && (
+        <OutreachAnalyzer apiBaseUrl={API_BASE_URL} />
+      )}
 
       {storageError && analyzerMode !== 'history' && (
         <div className="history-storage-warning" role="alert" style={{ marginBottom: '20px' }}>
@@ -3160,6 +3177,8 @@ function Result({ result, form }) {
       />
 
       <EmployerIdentityCard form={form} result={result} />
+
+      <OsintAndThreatPanel result={result} form={form} apiBaseUrl={API_BASE_URL} />
 
       {result.autopsy && <JobAutopsy autopsy={result.autopsy} />}
 
@@ -4655,6 +4674,10 @@ function App() {
               onPrintBatch={printBatch}
               onUpdateReview={handleUpdateReview}
             />
+          )}
+
+          {tab === 'threats' && (
+            <ThreatLedgerView apiBaseUrl={API_BASE_URL} />
           )}
 
           {tab === 'research' && (

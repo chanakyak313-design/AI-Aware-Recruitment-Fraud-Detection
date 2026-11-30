@@ -74,6 +74,21 @@ const renderResults = (data) => {
     </ul>
 
     ${
+      data.threat_match?.matched
+        ? `<div class="badge" style="background:#fee2e2;color:#991b1b;">KNOWN SCAM CAMPAIGN (${data.threat_match.total_reports} report(s))</div>`
+        : ''
+    }
+
+    ${
+      data.osint?.flags?.length
+        ? `
+          <h3>Domain &amp; URL OSINT (${escapeHtml(data.osint.osint_risk || 'REVIEW')})</h3>
+          <ul>${data.osint.flags.map((f) => `<li><strong>${escapeHtml(f.severity?.toUpperCase())}:</strong> ${escapeHtml(f.message)}</li>`).join('')}</ul>
+        `
+        : ''
+    }
+
+    ${
       data.shap?.available
         ? `
           <h3>Explainability</h3>
