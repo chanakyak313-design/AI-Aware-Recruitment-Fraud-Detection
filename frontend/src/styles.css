@@ -4991,3 +4991,192 @@ footer span {
     margin: 0;
   }
 }
+
+
+/* --- OSINT, Outreach & Threat Ledger Panels --- */
+.intel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.intel-alert-banner {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #991b1b;
+}
+
+.intel-alert-banner p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+
+.intel-card {
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.intel-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.intel-card-head h4 {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intel-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.intel-pill.high { background: #fee2e2; color: #991b1b; }
+.intel-pill.medium { background: #fef3c7; color: #92400e; }
+.intel-pill.low { background: #dcfce7; color: #166534; }
+
+.intel-live-tag {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.intel-flag-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.intel-flag {
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border-left: 3px solid #64748b;
+}
+
+.intel-flag.high { border-left-color: #dc2626; }
+.intel-flag.medium { border-left-color: #d97706; }
+
+.intel-domain-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.intel-domain-chip {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.intel-report-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.danger-outline-btn {
+  border: 1px solid #dc2626;
+  color: #b91c1c;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger-outline-btn:hover {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.intel-report-msg {
+  font-size: 0.88rem;
+  color: #065f46;
+  font-weight: 600;
+}
+
+.intel-error {
+  color: #b91c1c;
+  font-size: 0.88rem;
+  margin: 6px 0;
+}
+
+.intel-muted {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.outreach-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.outreach-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.outreach-form input,
+.outreach-form select,
+.outreach-form textarea {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  font: inherit;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.checkbox-inline {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  font-weight: 500 !important;
+}
+
+.ledger-search-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ledger-search-bar input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+}

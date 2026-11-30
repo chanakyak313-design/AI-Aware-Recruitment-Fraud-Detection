@@ -1688,6 +1688,35 @@ class FraudAIAnalyzer:
         fraud_indicators = self._rule_based_fraud_indicators(row)
         ai_indicators = self._ai_indicators(row)
         shap = self._shap_explanation(fraud_features)
+
+        from .osint import run_osint_checks
+        from .threat_ledger import match_threat
+
+        osint_result = run_osint_checks(
+            website=str(payload.get("website", "") or ""),
+            application_url=str(payload.get("application_url", "") or ""),
+            email=str(payload.get("email", "") or ""),
+            company=str(payload.get("company", "") or ""),
+            text=description,
+            live=bool(payload.get("enable_live_osint", False)),
+        )
+        for flag in osint_result.get("flags", []):
+            msg = flag.get("message", "")
+            if msg and msg not in fraud_indicators:
+                fraud_indicators.append(msg)
+
+        threat_match = match_threat(
+            website=str(payload.get("website", "") or ""),
+            application_url=str(payload.get("application_url", "") or ""),
+            email=str(payload.get("email", "") or ""),
+            title=title,
+            text=description,
+        )
+        if threat_match.get("matched"):
+            fraud_indicators.append(
+                f"Matched Known Scam Campaign ({threat_match.get('total_reports', 1)} prior report(s) in Threat Ledger)."
+            )
+
         risk_level = self._risk_level(fraud_prob)
 
         return {
@@ -1706,6 +1735,8 @@ class FraudAIAnalyzer:
             "risk_level": risk_level,
             "fraud_indicators": fraud_indicators,
             "ai_indicators": ai_indicators,
+            "osint": osint_result,
+            "threat_match": threat_match,
             "explanation": {
                 "fraud_probability": round(
                     fraud_prob,
